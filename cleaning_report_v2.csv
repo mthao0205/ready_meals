@@ -1,0 +1,17 @@
+etape;regle;action;produits_concernes;pourquoi
+R1;Champ obligatoire manquant (code, nom, kcal, glucides, protéines);ligne supprimée;3212;Sans ces 5 champs, on ne peut ni identifier le produit ni calculer l'apport du repas.
+R2;Valeurs nutritionnelles impossibles (7 contrôles de data_cleaning.py);ligne supprimée;112;Ex. 32 800 kcal/100 g ou glucides + protéines > 101 g : erreurs de saisie ou d'unité.
+R3;Graisses saturées incohérentes;valeur vidée, produit gardé;50;Mesure facultative : on la retire sans perdre le produit.
+R4;fat_100g négatif ou > 100 g pour 100 g;valeur vidée, produit gardé;3;Impossible physiquement : au plus 100 g de nutriment dans 100 g.
+R4;sugars_100g négatif ou > 100 g pour 100 g;valeur vidée, produit gardé;0;Impossible physiquement : au plus 100 g de nutriment dans 100 g.
+R4;fiber_100g négatif ou > 100 g pour 100 g;valeur vidée, produit gardé;1;Impossible physiquement : au plus 100 g de nutriment dans 100 g.
+R4;salt_100g négatif ou > 100 g pour 100 g;valeur vidée, produit gardé;17;Impossible physiquement : au plus 100 g de nutriment dans 100 g.
+R5;Sucres > glucides (+1 g de marge);valeur vidée, produit gardé;13;Les sucres sont une partie des glucides : ils ne peuvent pas les dépasser.
+R6;Graisses saturées > lipides totaux (+1 g de marge);valeur saturées vidée, produit gardé;7;Les saturés sont une partie des lipides. On peut enfin le vérifier : le CSV de départ n'avait pas les lipides.
+R7;Lipides + glucides + protéines + fibres > 101 g pour 100 g;valeur lipides vidée, produit gardé;76;"Plus de 100 g de nutriments dans 100 g est impossible ; le gras est le champ facultatif."
+R8;Nutri-Score 'unknown' ou 'not-applicable';valeur vidée, produit gardé;3288;Ce ne sont pas des notes : « on ne sait pas », pas une catégorie.
+R9;Valeurs nutritionnelles arrondies à 0,1;valeur arrondie (cellules);61314;Des valeurs comme 38.499302 viennent d'un calcul par portion : précision inutile et trompeuse.
+R10;Liquide (quantité en ml ou valeurs pour 100 ml);colonne is_liquid = True;1754;Les valeurs sont par 100 ml, pas par 100 g : l'appli ne doit pas les traiter comme des grammes.
+R10;Produit sans poids de paquet exploitable en g;quantity_g vide;19353;L'utilisateur devra saisir le poids lui-même.
+R11;Doublon de code-barres;ligne supprimée;0;Le même code-barres ne peut désigner qu'un produit.
+INFO;Même nom, marque, quantité et nutriments mais code différent;gardés (aucune action);138;Codes différents : produits différents pour Open Food Facts.
