@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#277047"
+backgroundColor = "#fbf8ee"
+secondaryBackgroundColor = "#edf5e6"
+textColor = "#000000"
+borderColor = "#c8d9bf"
+showWidgetBorder = true
+
+# Use the same light surfaces and black text for the custom dark variant.
+[theme.dark]
+primaryColor = "#277047"
+backgroundColor = "#fbf8ee"
+secondaryBackgroundColor = "#edf5e6"
+textColor = "#000000"
+borderColor = "#c8d9bf"
+showWidgetBorder = true
