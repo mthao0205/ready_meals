@@ -1,2 +1,8 @@
+# Streamlit app and shared data processing
 streamlit==1.53.1
 pandas==2.2.3
+
+# Plots and Jupyter notebook execution
+matplotlib>=3.9.2,<4
+ipython==8.26.0
+ipykernel==6.29.5
