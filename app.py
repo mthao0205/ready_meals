@@ -23,40 +23,73 @@ CONDITIONNEMENT_VOLUME = re.compile(r"\d\s*(?:ml|cl|dl|l|fl\.?\s*oz)\b", re.I)
 STYLE = """
 <style>
 [data-testid="stAppViewContainer"] {
-    background-image: linear-gradient(180deg, #5c956914, transparent 34rem);
+    background: linear-gradient(180deg, #edf5e5, #fbf8ee 28rem);
+    color: #000;
+    color-scheme: light;
 }
+[data-testid="stHeader"] {
+    background-color: #edf5e5;
+}
+[data-testid="stHeader"] button { color: #000; }
 [data-testid="stMainBlockContainer"] {
     max-width: 77rem;
     padding: 3.5rem clamp(1rem, 3vw, 2.5rem) 2rem;
 }
+/* Keep the light panels readable even with Streamlit's built-in Dark theme selected. */
+[data-testid="stAppViewContainer"] :is(h1, h2, h3, p, label, summary,
+                                       [data-testid="stMetricValue"],
+                                       [data-testid="stMetricValue"] div) { color: #000; }
+[data-testid="stAppViewContainer"] :is(input, [data-baseweb="input"],
+                                       [data-baseweb="base-input"], [data-baseweb="select"] > div,
+                                       [data-testid="stNumberInput"] button,
+                                       [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button) {
+    background-color: #edf5e6;
+    color: #000;
+}
+[data-testid="stAppViewContainer"] :is([data-baseweb="input"], [data-baseweb="select"] > div,
+                                       [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button) {
+    border-color: #a6bc9f;
+}
+[data-testid="stAppViewContainer"] :is([data-baseweb="input"], [data-baseweb="select"] > div):focus-within {
+    border-color: #277047;
+}
+[data-testid="stAppViewContainer"] input { caret-color: #000; }
+[data-testid="stAppViewContainer"] input::placeholder { color: #405344; opacity: 1; }
+[data-testid="stAppViewContainer"] [data-baseweb="select"] :is(span, svg) { color: #000; }
+[data-baseweb="popover"]:has([role="listbox"]) [role="listbox"],
+[role="listbox"] [role="option"] { background-color: #f5faef; color: #000; }
+[role="listbox"] [role="option"] span { color: #000; }
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"][aria-selected="true"] { background-color: #e3eedb; }
+.st-key-bilan .stMarkdownBadge { color: #000 !important; }
 .st-key-entete {
     padding: clamp(1.25rem, 4vw, 3rem);
     border-radius: 1.5rem;
-    background: radial-gradient(ellipse at 100% -30%, #5d8a52, transparent 68%),
-                linear-gradient(112deg, #173e35, #24533d);
+    background: radial-gradient(ellipse at 94% -24%, #f8edc5, transparent 64%),
+                linear-gradient(112deg, #cce8bf, #e5f4d8);
 }
 .st-key-entete h1 {
-    color: #f5faeb;
     font-size: clamp(2rem, 5vw, 3.45rem);
     letter-spacing: -.045em;
     padding: 0;
 }
-.st-key-entete [data-testid="stCaptionContainer"] p { color: #dfeddc; }
-.st-key-objectifs, .st-key-composition, .st-key-bilan { padding: .45rem; }
+.st-key-objectifs, .st-key-composition, .st-key-bilan {
+    background-color: #fffdf6;
+    padding: .45rem;
+}
+.st-key-bilan {
+    background-color: #f5faef;
+    box-shadow: inset 0 3px #b6d6a5;
+}
 .st-key-objectifs h2, .st-key-composition h2, .st-key-bilan h2 {
     font-size: clamp(1.3rem, 2.5vw, 1.65rem);
     letter-spacing: -.025em;
 }
-.st-key-composition [data-testid="stBaseButton-primaryFormSubmit"] {
-    color: #fff;
-    background: #285d46;
-    border-color: #285d46;
+.st-key-bilan [role="progressbar"] > div { background-color: #e3eedb; }
+.st-key-bilan [role="progressbar"] > div > div {
+    background-color: #78ba7d;
+    box-shadow: inset 0 0 0 1px #36724a;
 }
-.st-key-composition [data-testid="stBaseButton-primaryFormSubmit"]:hover {
-    color: #fff;
-    background: #204d39;
-}
-.st-key-bilan [role="progressbar"] > div > div { background-color: #4b8a64; }
 @media (max-width: 860px) {
     .st-key-espace-repas [data-testid="stHorizontalBlock"]:has(.st-key-composition):has(.st-key-bilan) {
         flex-direction: column;
@@ -216,8 +249,7 @@ def ajouter_depuis_catalogue(catalogue, repas, objectifs):
     with st.form(f"ajout_{id_produit}", border=False):
         saisie = st.text_input(
             etiquette, value="" if poids is None else str(poids).replace(".", ","),
-            placeholder="Ex. 150", key=f"quantite_ajout_{id_produit}",
-            help="Vérifiez que les valeurs de l’étiquette sont données pour 100 g.",
+            placeholder="Ex. 150", key=f"quantite_ajout_{id_produit}"
         )
         reference_confirmee = False
         if volume:
