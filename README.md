@@ -9,7 +9,7 @@
 **Live application:**
 <img width="1920" height="1769" alt="image" src="https://github.com/user-attachments/assets/e39ab875-861c-401e-9244-9bd5b742a593" />
 
-
+Presentation: https://docs.google.com/presentation/d/1tIp3oAcuMiD2J4rkFpHswjpRLF5IHbozsc7_fVUiFwU/edit?usp=sharing 
 
 ---
 
