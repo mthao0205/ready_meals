@@ -6,8 +6,10 @@
 
 *Contains data from Open Food Facts, available under the Open Database License.*
 
-**Live application:** [Link to be added]
-<img width="1920" height="1699" alt="image" src="https://github.com/user-attachments/assets/aa4e9f13-bd29-4940-8f69-b70d4a518adb" />
+**Live application:**
+<img width="1920" height="1769" alt="image" src="https://github.com/user-attachments/assets/e39ab875-861c-401e-9244-9bd5b742a593" />
+
+
 
 ---
 
