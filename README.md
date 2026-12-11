@@ -1,351 +1,411 @@
-# Midi Check — Composer son déjeuner avec des plats préparés
+# Midi Check — Build your lunch from ready meals
 
-> Projet de Master 1 — *Programming Python for Data & AI*
+> Master 1 project — *Programming Python for Data & AI*
 >
-> Données : Open Food Facts, catégorie **Ready Meals** (plats préparés).
+> Data: Open Food Facts, **Ready Meals** category.
 
 *Contains data from Open Food Facts, available under the Open Database License.*
 
-**Application en ligne :** [Lien à ajouter]
+**Live application:** [Link to be added]
 <img width="1920" height="1699" alt="image" src="https://github.com/user-attachments/assets/aa4e9f13-bd29-4940-8f69-b70d4a518adb" />
 
 ---
 
-## 1. Le persona
+## 1. The persona
 
-**John, 20 ans, étudiant.** Il a un emploi du temps chargé et ne sait pas cuisiner. Par manque de temps et de compétences culinaires, il privilégie les plats préparés pour son déjeuner.
+**John, 20, student.** He has a busy schedule and cannot cook. Lacking time and cooking skills, he mostly eats ready meals for lunch.
 
 | | Description |
 |---|---|
-| **Sa situation** | À 12 h 15, il dispose de 30 minutes pour déjeuner. |
-| **Son objectif** | Composer rapidement un déjeuner adapté à ses objectifs nutritionnels : 650 kcal, 75 g de glucides et 30 g de protéines. |
-| **Ce qui le gêne** | Face à de nombreux plats préparés, il ne sait pas lesquels choisir ni comment les associer pour respecter ses objectifs. |
-| **La décision** | Choisir les produits et les quantités qui correspondent le mieux à ses besoins nutritionnels avant de les acheter. |
-| **La victoire** | Composer rapidement son déjeuner et prendre une décision éclairée sans effectuer de calculs manuels. |
+| **His situation** | At 12:15 pm, he has 30 minutes for lunch. |
+| **His goal** | Quickly put together a lunch that fits his nutritional targets: 650 kcal, 75 g of carbohydrates and 30 g of protein. |
+| **What gets in his way** | Faced with many ready meals, he does not know which ones to choose or how to combine them to meet his targets. |
+| **The decision** | Choose the products and quantities that best match his nutritional needs before buying them. |
+| **The win** | Put together his lunch quickly and make an informed decision without doing any manual calculations. |
 
-## 2. Ce que fait l'application
+## 2. What the application does
 
-Midi Check est un outil d'aide à la décision alimentaire permettant de composer un déjeuner à partir de plats préparés, en fonction d'objectifs nutritionnels personnalisés.
+Midi Check is a food decision-support tool. It lets users build a lunch from ready meals according to personalised nutritional targets.
 
-### Fonctionnalités
+### Features
 
-- Définir les objectifs nutritionnels du déjeuner.
-- Rechercher des produits parmi 46 580 références.
-- Sélectionner plusieurs produits et leurs quantités.
-- Calculer automatiquement les apports nutritionnels.
-- Visualiser les quantités restantes et les dépassements.
-- Modifier, supprimer ou ajouter des produits pour ajuster le repas.
-- Réinitialiser le repas tout en conservant les objectifs.
+- Set the nutritional targets for lunch.
+- Search among 46,580 products.
+- Select several products and their quantities.
+- Automatically calculate the nutritional intake.
+- See the remaining amounts and any overshoot.
+- Edit, remove or add products to adjust the meal.
+- Reset the meal while keeping the targets.
 
-### Logique de fonctionnement
+### How it works
 
-1. L'utilisateur définit ses objectifs en calories, glucides et protéines.
-2. Il recherche et sélectionne un produit.
-3. L'application propose le poids du produit lorsqu'il est disponible et valide.
-4. Si le poids est manquant ou ambigu, l'utilisateur saisit manuellement la quantité en grammes.
-5. L'application calcule les apports du produit et les ajoute au bilan du repas.
-6. Les apports totaux sont comparés aux objectifs nutritionnels.
-7. Le bilan est actualisé après chaque modification validée.
+1. The user sets targets for calories, carbohydrates and protein.
+2. They search for and select a product.
+3. The application suggests the product's weight when it is available and valid.
+4. If the weight is missing or ambiguous, the user enters the quantity in grams manually.
+5. The application calculates the product's intake and adds it to the meal summary.
+6. The total intake is compared with the nutritional targets.
+7. The summary is updated after each confirmed change.
 
-### Formules de calcul
+### Calculation formulas
 
 ```
-Apport = valeur pour 100 g × poids consommé (g) / 100
+Intake = value per 100 g × weight eaten (g) / 100
 
-Total = somme des apports des produits sélectionnés
+Total = sum of the intakes of the selected products
 
-Écart = objectif − total
+Gap = target − total
 ```
 
-| Écart | Interprétation |
+| Gap | Meaning |
 |---|---|
-| Positif | Quantité restante |
-| Nul | Objectif atteint |
-| Négatif | Objectif dépassé |
+| Positive | Amount remaining |
+| Zero | Target reached |
+| Negative | Target exceeded |
 
-Les quantités consommées doivent être numériques, finies et strictement positives. Les volumes ne sont pas automatiquement convertis en poids.
+Quantities must be numeric, finite and strictly positive. Volumes are not automatically converted into weights.
 
-### Exemple concret
+### Worked example
 
-Simulation réalisée dans le notebook `03_application_logic.ipynb` avec des produits réels du catalogue :
+Simulation run in the notebook `03_application_logic.ipynb` with real products from the catalogue:
 
-| Produit | Quantité | Calories | Glucides | Protéines |
+| Product | Quantity | Calories | Carbohydrates | Protein |
 |---|---:|---:|---:|---:|
-| Boulettes aux légumes | 150 g | 282 kcal | 11,4 g | 18,75 g |
-| Quinoa croquant | 100 g | 217 kcal | 22 g | 7,2 g |
-| Lasagnes au saumon | 150 g | 280,5 kcal | 16,5 g | 12,3 g |
-| **Total** | **400 g** | **779,5 kcal** | **49,9 g** | **38,25 g** |
+| Vegetable meatballs | 150 g | 282 kcal | 11.4 g | 18.75 g |
+| Crunchy quinoa | 100 g | 217 kcal | 22 g | 7.2 g |
+| Salmon lasagne | 150 g | 280.5 kcal | 16.5 g | 12.3 g |
+| **Total** | **400 g** | **779.5 kcal** | **49.9 g** | **38.25 g** |
 
-Comparaison avec les objectifs de John :
+Comparison with John's targets:
 
-| Indicateur | Objectif | Total | Bilan |
+| Indicator | Target | Total | Result |
 |---|---:|---:|---|
-| Calories | 650 kcal | 779,5 kcal | 129,5 kcal dépassées |
-| Glucides | 75 g | 49,9 g | 25,1 g restants |
-| Protéines | 30 g | 38,25 g | 8,25 g au-dessus de l'objectif |
+| Calories | 650 kcal | 779.5 kcal | 129.5 kcal over |
+| Carbohydrates | 75 g | 49.9 g | 25.1 g remaining |
+| Protein | 30 g | 38.25 g | 8.25 g over the target |
 
-John peut ainsi ajuster les produits et leurs quantités avant de prendre sa décision.
+John can therefore adjust the products and their quantities before making his decision.
 
-## 3. Les données
+## 3. The data
 
-- **Source :** extrait Open Food Facts de décembre 2026, catégorie Ready Meals.
-- **Fichier initial :** `ready_meals_final.csv` — 50 000 lignes, 13 colonnes.
-- **Fichier nettoyé :** `ready_meals_cleaned.csv` — 46 580 lignes, 9 colonnes.
-- Les données sont saisies par des bénévoles et peuvent contenir des valeurs manquantes, des incohérences et des doublons.
+- **Source:** Open Food Facts extract from December 2026, Ready Meals category.
+- **Starting file:** `ready_meals_final.csv` — 50,000 rows, 13 columns.
+- **Cleaned file:** `ready_meals_cleaned.csv` — 46,580 rows, 9 columns.
+- The data is entered by volunteers and may contain missing values, inconsistencies and duplicates.
 
-### Colonnes du catalogue nettoyé
+### Columns of the cleaned catalogue
 
-| Colonne | Description |
+| Column | Description |
 |---|---|
-| `code` | Code-barres |
-| `product_name` | Nom du produit |
-| `brands` | Marque |
-| `quantity` | Conditionnement |
-| `allergens_tags` | Informations sur les allergènes |
-| `energy_kcal_100g` | Énergie |
-| `saturated_fat_100g` | Graisses saturées |
-| `carbohydrates_100g` | Glucides |
-| `proteins_100g` | Protéines |
+| `code` | Barcode |
+| `product_name` | Product name |
+| `brands` | Brand |
+| `quantity` | Package size |
+| `allergens_tags` | Allergen information |
+| `energy_kcal_100g` | Energy |
+| `saturated_fat_100g` | Saturated fat |
+| `carbohydrates_100g` | Carbohydrates |
+| `proteins_100g` | Protein |
 
-### Règles de nettoyage
+### Cleaning rules
 
-Le script `data_cleaning.py` et le notebook `02_data_cleaning.ipynb` appliquent les règles suivantes :
+The script `data_cleaning.py` and the notebook `02_data_cleaning.ipynb` apply the following rules:
 
-| Étape | Règle | Impact |
+| Step | Rule | Impact |
 |---|---|---:|
-| 1 | Suppression des fibres : 33,9 % de valeurs manquantes | 1 colonne |
-| 2 | Suppression des lignes dont les champs obligatoires sont manquants ou illisibles | 3 237 produits |
-| 3 | Standardisation des textes, types et unités | Aucune suppression |
-| 4 | Suppression des anomalies nutritionnelles | 111 produits |
-| 5 | Mise à vide des graisses saturées incohérentes | 50 valeurs |
-| 6 | Suppression des colonnes facultatives contenant plus de 50 % de valeurs manquantes | 3 colonnes |
-| 7 | Suppression des lignes identiques sur les colonnes exportées | 72 produits |
+| 1 | Remove fibre: 33.9% missing values | 1 column |
+| 2 | Remove rows whose required fields are missing or unreadable | 3,237 products |
+| 3 | Standardise texts, types and units | No removal |
+| 4 | Remove nutritional anomalies | 111 products |
+| 5 | Blank out inconsistent saturated fat values | 50 values |
+| 6 | Remove optional columns with more than 50% missing values | 3 columns |
+| 7 | Remove rows that are identical on the exported columns | 72 products |
 
-Les champs obligatoires sont le nom, le code-barres, les calories, les glucides et les protéines.
+The required fields are the name, barcode, calories, carbohydrates and protein.
 
-Les valeurs manquantes dans les trois colonnes nutritionnelles essentielles se recoupent largement. Les supprimer permet donc de garantir la disponibilité des données nécessaires aux calculs tout en limitant la perte de produits.
+Missing values in the three essential nutritional columns largely overlap. Removing those rows therefore guarantees that the data needed for the calculations is available while limiting the loss of products.
 
-### Détection des anomalies nutritionnelles
+### Nutritional anomaly detection
 
-| Contrôle | Lignes signalées |
+| Check | Rows flagged |
 |---|---:|
-| Calories, protéines ou glucides négatifs | 0 |
-| Glucides ou protéines > 100 g/100 g | 5 |
-| Glucides + protéines > 101 g/100 g | 12 |
-| Énergie inférieure au minimum calculé de plus de 10 kcal | 59 |
-| Énergie > 900 kcal/100 g | 13 |
-| Énergie supérieure au maximum calculé de plus de 10 kcal | 51 |
-| Énergie > 900 kcal avec alerte kJ/kcal et base inconnue | 1 |
+| Negative calories, protein or carbohydrates | 0 |
+| Carbohydrates or protein > 100 g/100 g | 5 |
+| Carbohydrates + protein > 101 g/100 g | 12 |
+| Energy below the calculated minimum by more than 10 kcal | 59 |
+| Energy > 900 kcal/100 g | 13 |
+| Energy above the calculated maximum by more than 10 kcal | 51 |
+| Energy > 900 kcal with a kJ/kcal alert and unknown basis | 1 |
 
-Un produit peut enfreindre plusieurs règles. Au total, 111 produits distincts sont supprimés.
+A product can break several rules. In total, 111 distinct products are removed.
 
-Les contrôles énergétiques reposent sur les coefficients nutritionnels suivants :
+The energy checks rely on the following nutritional coefficients:
 
-- Protéines : 4 kcal/g.
-- Glucides standards : 4 kcal/g.
-- Lipides : 9 kcal/g.
+- Protein: 4 kcal/g.
+- Standard carbohydrates: 4 kcal/g.
+- Fat: 9 kcal/g.
 
 ```
-Énergie minimale = 4 × P
+Minimum energy = 4 × P
 
-Énergie maximale = 4 × (P + G) + 9 × (100 − P − G)
+Maximum energy = 4 × (P + C) + 9 × (100 − P − C)
 ```
 
-P représente les protéines et G les glucides.
+P stands for protein and C for carbohydrates.
 
-Une marge de 10 kcal est appliquée aux limites énergétiques calculées et une marge de 1 g à la somme des nutriments.
+A 10 kcal margin is applied to the calculated energy limits and a 1 g margin to the sum of nutrients.
 
-Le minimum énergétique ne prend en compte que les protéines, car certains glucides, notamment les polyols, peuvent apporter moins de 4 kcal/g.
+The energy minimum only takes protein into account, because some carbohydrates, notably polyols, provide less than 4 kcal/g.
 
-Les contrôles liés à la masse et au maximum énergétique sont appliqués aux produits identifiés sur une base de 100 g.
+The weight-based checks and the maximum-energy check are applied to products identified as using a 100 g basis.
 
-Les histogrammes et boxplots permettent de repérer les valeurs atypiques, mais seules les incohérences définies par les règles de nettoyage entraînent une suppression.
+Histograms and boxplots help spot unusual values, but only the inconsistencies defined by the cleaning rules lead to a removal.
 
-### Résultats du nettoyage
+### Cleaning results
 
-| Indicateur | Avant | Après |
+| Indicator | Before | After |
 |---|---:|---:|
-| Nombre de produits | 50 000 | 46 580 |
-| Nombre de colonnes | 13 | 9 |
-| Calories maximales | 32 800 | 900 |
-| Glucides maximums | 373,33 g | 94 g |
-| Protéines maximales | 133,33 g | 95 g |
-| Taux de conservation | 100 % | 93,16 % |
+| Number of products | 50,000 | 46,580 |
+| Number of columns | 13 | 9 |
+| Maximum calories | 32,800 | 900 |
+| Maximum carbohydrates | 373.33 g | 94 g |
+| Maximum protein | 133.33 g | 95 g |
+| Retention rate | 100% | 93.16% |
 
-**Bilan :**
+**Summary:**
 
-- 46 580 produits conservés (93,16 %).
-- 3 420 produits supprimés (6,84 %).
-- 0 valeur obligatoire manquante.
-- 0 doublon sur les colonnes exportées.
-- 0 incohérence détectée par les contrôles nutritionnels finaux.
+- 46,580 products kept (93.16%).
+- 3,420 products removed (6.84%).
+- 0 missing required values.
+- 0 duplicates on the exported columns.
+- 0 inconsistencies detected by the final nutritional checks.
 
-### Limites connues
+### Known limitations
 
-- **Codes-barres dégradés :** environ 88 % des codes du fichier initial sont en notation scientifique, probablement à la suite d'une manipulation dans un tableur. L'application utilise donc un identifiant de ligne pour distinguer les produits.
-- **Caractères incorrects :** certains noms de produits contiennent des caractères mal encodés.
-- **Données nutritionnelles limitées :** les lipides totaux, les sucres, le sel, le Nutri-Score et le score NOVA ne sont pas disponibles dans le fichier utilisé.
-- **Graisses saturées :** disponibles à titre facultatif, mais non intégrées aux objectifs nutritionnels de l'application. Elles ne représentent pas les lipides totaux.
-- **Quantités manquantes :** l'utilisateur doit renseigner le poids consommé lorsque celui-ci est inconnu.
-- **Unités :** les valeurs exprimées pour 100 ml nécessitent une vigilance particulière. Aucune conversion automatique entre millilitres et grammes n'est effectuée.
-- **Valeurs manquantes :** une donnée inconnue n'est jamais assimilée à zéro.
-- **Périmètre :** l'application compare les apports aux objectifs définis par l'utilisateur. Elle ne prescrit pas de régime alimentaire.
+- **Degraded barcodes:** about 88% of the barcodes in the starting file are in scientific notation, probably after the file was handled in a spreadsheet. The application therefore uses a row identifier to tell products apart.
+- **Incorrect characters:** some product names contain badly encoded characters.
+- **Limited nutritional data:** total fat, sugars, salt, Nutri-Score and NOVA score are not available in the file used.
+- **Saturated fat:** available as an optional value, but not part of the application's nutritional targets. It does not represent total fat.
+- **Missing quantities:** the user must enter the weight eaten when it is unknown.
+- **Units:** values given per 100 ml need particular care. No automatic conversion between millilitres and grams is performed.
+- **Missing values:** an unknown value is never treated as zero.
+- **Scope:** the application compares intake with the targets set by the user. It does not prescribe a diet.
 
-Éviter de réenregistrer les fichiers CSV dans Excel sans protéger les codes-barres et les formats de données.
+Avoid re-saving the CSV files in Excel without protecting the barcodes and the data formats.
 
-## 4. Organisation du dépôt
+## 4. Repository structure
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `01_data_analysis.ipynb` | Exploration et diagnostic des données |
-| `02_data_cleaning.ipynb` | Nettoyage, justification des règles et bilan chiffré |
-| `03_application_logic.ipynb` | Logique métier, simulation et validation des calculs |
-| `data_cleaning.py` | Implémentation des règles de nettoyage |
-| `app.py` | Application Streamlit |
-| `ready_meals_final.csv` | Dataset original |
-| `ready_meals_cleaned.csv` | Dataset nettoyé |
-| `BUSINESS_RULES.md` | Documentation des règles métier |
-| `AI_USAGE.md` | Documentation de l'utilisation de l'IA |
-| `.streamlit/config.toml` | Configuration de Streamlit |
-| `requirements.txt` | Dépendances Python |
-| `README.md` | Documentation du projet |
+| `01_data_analysis.ipynb` | Data exploration and diagnosis |
+| `02_data_cleaning.ipynb` | Cleaning, justification of the rules and figures |
+| `03_application_logic.ipynb` | Business logic, simulation and validation of the calculations |
+| `data_cleaning.py` | Implementation of the cleaning rules |
+| `app.py` | Streamlit application |
+| `ready_meals_final.csv` | Starting dataset (13 columns) |
+| `ready_meals_cleaned.csv` | Cleaned dataset |
+| `BUSINESS_RULES.md` | Documentation of the business rules |
+| `AI_USAGE.md` | Documentation of AI usage |
+| `.streamlit/config.toml` | Streamlit configuration |
+| `requirements.txt` | Python dependencies |
+| `README.md` | Project documentation |
 
-### Technologies utilisées
+### Technologies used
 
-| Technologie | Utilisation |
+| Technology | Use |
 |---|---|
-| Python | Traitement des données et logique métier |
-| Pandas | Analyse, nettoyage et calculs |
-| Matplotlib | Visualisation des distributions et anomalies |
-| Jupyter Notebook | Documentation et expérimentation |
-| Streamlit | Interface web interactive |
-| GitHub | Gestion du code et collaboration |
+| Python | Data processing and business logic |
+| Pandas | Analysis, cleaning and calculations |
+| Matplotlib | Visualisation of distributions and anomalies |
+| Jupyter Notebook | Documentation and experimentation |
+| Streamlit | Interactive web interface |
+| GitHub | Code management and collaboration |
 
-## 5. Installer et lancer
+## 5. Install and run
 
-### Cloner le dépôt
+### Clone the repository
 
 ```bash
 git clone https://github.com/mthao0205/ready_meals.git
 cd ready_meals
 ```
 
-### Installer les dépendances
+### Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Démarrer l'application
+### Start the application
 
 ```bash
 streamlit run app.py
 ```
 
-L'application est accessible localement sur http://localhost:8501.
+The application is available locally at http://localhost:8501.
 
-Le fichier `ready_meals_cleaned.csv` doit se trouver dans le même dossier que `app.py`.
+The file `ready_meals_cleaned.csv` must be in the same folder as `app.py`.
 
-### Reproduire le nettoyage
+### Reproduce the cleaning
 
 ```bash
 python data_cleaning.py
 ```
 
-Les trois notebooks peuvent également être exécutés pour reproduire l'analyse, le nettoyage et la validation de la logique métier.
+The three notebooks can also be run to reproduce the analysis, the cleaning and the validation of the business logic.
 
-## 6. Preuve que ça marche
+## 6. Local deployment
 
-### Validation de la logique métier
+The application is currently deployed **locally**: it runs on our own computers and is not hosted online yet. This is how we run it.
 
-Le notebook `03_application_logic.ipynb` contient 20 cas de test. Les résultats attendus sont calculés séparément à partir des valeurs nutritionnelles du catalogue.
+### Prerequisites
 
-| Catégorie de test | Tests réussis |
+- Python 3 and `pip`.
+- Git, to clone the repository.
+- A web browser.
+
+### Steps
+
+1. **Clone the repository** and move into the folder (see section 5).
+2. **Create an isolated environment** so the project does not interfere with other Python installations:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+   Activate it:
+
+   - Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+   - macOS / Linux: `source .venv/bin/activate`
+
+3. **Install the dependencies:**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Check that the data file is present.** `ready_meals_cleaned.csv` must sit next to `app.py`. Otherwise the application shows the message *"Placez ready_meals_cleaned.csv dans le même dossier que app.py."*
+5. **Start the server:**
+
+   ```bash
+   streamlit run app.py
+   ```
+
+   Streamlit opens the browser automatically. If it does not, go to http://localhost:8501.
+6. **Stop the server** with `Ctrl+C` in the terminal.
+
+### Useful options
+
+| Need | Command |
+|---|---|
+| Use another port (if 8501 is busy) | `streamlit run app.py --server.port 8600` |
+| Start without opening the browser | `streamlit run app.py --server.headless true` |
+| Check that the server is running | open http://localhost:8501/_stcore/health — it answers `ok` |
+
+The look of the interface (light theme and colours) is set in `.streamlit/config.toml`; no other configuration is needed.
+
+### What we checked
+
+On a Windows 11 computer with Python 3.14, Streamlit 1.68.0 and pandas 3.1.2, the application started without errors. The home page displayed *"46 580 produits à rechercher par nom"*, the default targets (650 kcal, 75 g of carbohydrates, 30 g of protein) and an empty meal summary. The server health check answered `ok`.
+
+`requirements.txt` pins Streamlit 1.53.1 and pandas 2.2.3. We did not test those exact versions on Python 3.14, and pandas 2.2.3 may have no ready-made package for that Python version. If the installation fails, use an older Python 3 version or install the latest `streamlit` and `pandas` instead.
+
+### Next step: online deployment
+
+The assignment recommends Streamlit Community Cloud, which deploys a GitHub repository for free. The live link will be added at the top of this README once it exists. Free hosting may put an inactive application to sleep, which is why the screenshot at the top is included.
+
+## 7. Proof that it works
+
+### Validation of the business logic
+
+The notebook `03_application_logic.ipynb` contains 20 test cases. The expected results are computed separately from the catalogue's nutritional values.
+
+| Test category | Tests passed |
 |---|---:|
-| Recherche et proposition du poids | 2/2 |
-| Gestion des quantités manquantes | 2/2 |
-| Calcul des apports nutritionnels | 2/2 |
-| Validation des saisies | 8/8 |
-| Repas vide, ajout, modification et suppression | 4/4 |
-| Objectifs atteints et dépassés | 2/2 |
-| **Total** | **20/20 (100 %)** |
+| Search and weight suggestion | 2/2 |
+| Handling of missing quantities | 2/2 |
+| Calculation of nutritional intake | 2/2 |
+| Input validation | 8/8 |
+| Empty meal, add, edit and remove | 4/4 |
+| Targets reached and exceeded | 2/2 |
+| **Total** | **20/20 (100%)** |
 
-### Validation du nettoyage
+### Validation of the cleaning
 
-Le notebook `02_data_cleaning.ipynb` reproduit le nettoyage et compare le résultat au CSV exporté.
+The notebook `02_data_cleaning.ipynb` reproduces the cleaning and compares the result with the exported CSV.
 
-Le résultat obtenu est identique au fichier `ready_meals_cleaned.csv`.
+The result is identical to the file `ready_meals_cleaned.csv`.
 
-### Validation de l'application
+### Validation of the application
 
-La logique de l'application a également été vérifiée en reproduisant les 20 tests et les 6 étapes de simulation du notebook.
+The application logic was also checked by reproducing the 20 tests and the 6 simulation steps of the notebook.
 
-Les vérifications portent notamment sur :
+The checks notably cover:
 
-- La recherche et la sélection des produits.
-- L'ajout, la modification et la suppression des produits.
-- La gestion des quantités manquantes et des saisies invalides.
-- L'actualisation du bilan nutritionnel.
-- La lisibilité de l'interface sur ordinateur et mobile.
+- Searching for and selecting products.
+- Adding, editing and removing products.
+- Handling of missing quantities and invalid input.
+- Updating of the nutritional summary.
+- Readability of the interface on desktop and mobile.
 
-L'équipe complète ces vérifications par la relecture des notebooks, des calculs manuels et des tests directement sur l'application.
+The team completes these checks by re-reading the notebooks, doing manual calculations and testing directly in the application.
 
-## 7. Charte d'utilisation de l'IA
+## 8. AI usage policy
 
-### Avec l'IA
+### With AI
 
-Nous avons utilisé ChatGPT et Codex pour :
+We used ChatGPT and Codex to:
 
-- Optimiser le code Python.
-- Développer les notebooks d'analyse, de nettoyage et de calcul.
-- Développer l'application Streamlit.
+- Optimise the Python code.
+- Develop the analysis, cleaning and calculation notebooks.
+- Develop the Streamlit application.
 
-### Sans l'IA
+### Without AI
 
-Les décisions métier restent sous la responsabilité de l'équipe :
+Business decisions remain the team's responsibility:
 
-- Définition du persona et identification de son problème.
-- Choix du cas d'usage et des fonctionnalités.
-- Sélection des données pertinentes.
-- Sélection des règles de nettoyage et de la logique métier.
+- Defining the persona and identifying their problem.
+- Choosing the use case and the features.
+- Selecting the relevant data.
+- Selecting the cleaning rules and the business logic.
 
-L'IA accompagne l'implémentation, mais ne décide pas seule des orientations du projet.
+AI supports the implementation but does not decide the project's direction on its own.
 
-### Nos vérifications
+### Our checks
 
-- Relecture des notebooks pour comprendre et contrôler le code généré.
-- Analyse des statistiques avant et après nettoyage.
-- Vérification manuelle des calculs nutritionnels.
-- Exécution des cas de test et comparaison des résultats attendus et obtenus.
-- Tests des fonctionnalités directement sur l'application.
+- Re-reading the notebooks to understand and check the generated code.
+- Analysing the statistics before and after cleaning.
+- Manually checking the nutritional calculations.
+- Running the test cases and comparing expected and obtained results.
+- Testing the features directly in the application.
 
-### Exemple d'erreur identifiée et corrigée
+### Example of an error identified and corrected
 
-La première stratégie de nettoyage supprimait systématiquement toutes les lignes contenant des valeurs manquantes. Elle ne conservait que 310 produits sur 50 000, soit 0,62 % du dataset.
+Our first cleaning strategy systematically removed every row containing a missing value. It kept only 310 products out of 50,000, i.e. 0.62% of the dataset.
 
-Nous avons revu cette stratégie en distinguant les données essentielles des données facultatives.
+We reviewed this strategy by separating essential data from optional data.
 
-Les produits dont les informations nutritionnelles indispensables étaient complètes ont été conservés, même lorsque certaines informations secondaires étaient absentes.
+Products whose essential nutritional information was complete were kept, even when some secondary information was missing.
 
-Cette correction a permis de conserver 46 580 produits, soit 93,16 % du dataset initial, après l'ensemble des contrôles de nettoyage.
+This fix kept 46,580 products, i.e. 93.16% of the initial dataset, after all the cleaning checks.
 
-**Principe :** utiliser l'IA pour accélérer le développement, tout en conservant la compréhension, la validation et la responsabilité des résultats.
+**Principle:** use AI to speed up development, while keeping understanding, validation and responsibility for the results.
 
-## 8. Équipe
+## 9. Team
 
-Projet réalisé dans le cadre du Master 1 — *Programming Python for Data & AI*.
+Project carried out as part of the Master 1 course — *Programming Python for Data & AI*.
 - NGUYEN Minh Thao
 - AYARI Zeineb
 - MANSOURI Ali
 
 ---
 
-## Sources et documentation
+## Sources and documentation
 
 - [Open Food Facts](https://world.openfoodfacts.org/)
-- [Open Food Facts — Données](https://world.openfoodfacts.org/data)
-- [Documentation Streamlit](https://docs.streamlit.io/)
-- [Documentation Pandas](https://pandas.pydata.org/docs/)
-- [Dépôt GitHub du projet](https://github.com/mthao0205/ready_meals)
+- [Open Food Facts — Data](https://world.openfoodfacts.org/data)
+- [Streamlit documentation](https://docs.streamlit.io/)
+- [Pandas documentation](https://pandas.pydata.org/docs/)
+- [Project GitHub repository](https://github.com/mthao0205/ready_meals)
 
 *Contains data from Open Food Facts, available under the Open Database License.*
